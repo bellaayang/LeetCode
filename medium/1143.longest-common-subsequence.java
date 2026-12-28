@@ -7,31 +7,18 @@
 // @lc code=start
 class Solution {
     public int longestCommonSubsequence(String text1, String text2) {
-        char[] char1 = text1.toCharArray();
-        char[] char2 = text2.toCharArray();
-
-        int[][] dp = new int[char1.length + 1][char2.length + 1];
-        for (int i = 0; i < char1.length + 1; i++) {
-            dp[i][0] = 0;
-        }
-
-        for (int i = 0; i < char2.length + 1; i++) {
-            dp[0][i] = 0;
-        }
-
-        for (int i = 1; i < char1.length + 1; i++) {
-            for (int j = 1; j < char2.length + 1; j++) {
-                if (char1[i - 1] == char2[j - 1]) {
-                    dp[i][j] = dp[i - 1][j - 1] + 1;
+        int[][] dp = new int[text1.length() + 1][text2.length() + 1];
+        for (int i = text1.length() - 1; i >= 0; i--) {
+            for (int j = text2.length() - 1; j >= 0; j--) {
+                if (text1.charAt(i) == text2.charAt(j)) {
+                    dp[i][j] = 1 + dp[i + 1][j + 1];
                 } else {
-                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+                    dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
                 }
-                
             }
-            
         }
 
-        return dp[char1.length][char2.length];
+        return dp[0][0];
         
     }
 }
