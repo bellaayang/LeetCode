@@ -5,21 +5,41 @@
  */
 
 // @lc code=start
-class Solution {
-    public int maxProfit(int[] prices) {
-        int[][] dp = new int[prices.length][4];
-        dp[0][0] = -prices[0];
 
-        for (int i = 1; i < prices.length; i++) {
-            dp[i][0] = Math.max(dp[i - 1][0], Math.max(dp[i - 1][3] - prices[i], dp[i - 1][1] - prices[i]));
-            dp[i][1] = Math.max(dp[i - 1][1], dp[i - 1][3]);
-            dp[i][2] = dp[i - 1][0] + prices[i];
-            dp[i][3] = dp[i - 1][2];
+import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    private Map<String, Integer> dp = new HashMap<>();
+    
+    public int maxProfit(int[] prices) {
+        return dfs(0, true, prices);
+    }
+
+    private int dfs (int i, boolean buying, int[] prices) {
+        if (i >= prices.length) {
+            return 0;
         }
 
-        return Math.max(dp[prices.length - 1][1], Math.max(dp[prices.length - 1][2], dp[prices.length - 1][3]));
-        
+        String key = i + "-" + buying;
+        if (dp.containsKey(key)) {
+            return dp.get(key);
+        }
+
+        int cooldown = dfs(i + 1, buying, prices);
+
+        if (buying) {
+            int buy = dfs(i + 1, false, prices) - prices[i];
+            dp.put(key, Math.max(buy, cooldown));
+        } else {
+            int sell = dfs(i + 2, true, prices) + prices[i];
+            dp.put(key, Math.max(sell, cooldown));
+        }
+
+        return dp.get(key);
     }
+
+
 }
 // @lc code=end
 
